@@ -1,0 +1,33 @@
+table DimMarketingChannel
+	lineageTag: b7244ae1-5d8f-4500-9fcc-147128a1dbc9
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 2663ecac-b5d6-46d6-9841-1182eb77d68b
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column Channel
+		dataType: string
+		lineageTag: 0b879bc2-d52c-407f-9cb3-f62c5839ae6d
+		summarizeBy: none
+		sourceColumn: Channel
+
+	column IsPaid
+		dataType: int64
+		lineageTag: e9a4968c-3b70-47a3-a2b9-9f67d93d8ebc
+		summarizeBy: none
+		sourceColumn: IsPaid
+
+	partition DimMarketingChannel = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimMarketingChannel.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ChannelKey", Int64.Type}, {"Channel", type text}, {"IsPaid", Int64.Type}}, "en-US")
+				in
+				    Typed
+

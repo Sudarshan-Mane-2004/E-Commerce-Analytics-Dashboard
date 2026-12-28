@@ -1,0 +1,80 @@
+table DimCustomer
+	lineageTag: 750c911d-9ff3-4335-bb44-1350f781a3d0
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 0e0e6fa1-b4f8-4096-8312-2c47759deb30
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column CustomerName
+		dataType: string
+		lineageTag: 8bc9a841-f1a1-42ed-a42b-0e1ee96456d0
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+	column Gender
+		dataType: string
+		lineageTag: 08ae5eb8-9730-4c26-910b-b1d5707a42df
+		summarizeBy: none
+		sourceColumn: Gender
+
+	column Age
+		dataType: int64
+		lineageTag: 4f3a6834-28f1-49f9-8cd6-2ef6592c617b
+		summarizeBy: none
+		sourceColumn: Age
+
+	column SignupDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: e4c4c5bb-9573-4fc5-90c0-fe213cdff4ed
+		summarizeBy: none
+		sourceColumn: SignupDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: cf47ab04-4169-4faf-bc88-285bf58d5b4d
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column 'First Purchase Date' = CALCULATE(MIN(FactSales[Date]))
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: 139e51fc-6ec3-4daf-adbf-ea5b99711df7
+		summarizeBy: none
+
+	column 'Cohort Month' = IF(NOT ISBLANK(DimCustomer[First Purchase Date]), DATE(YEAR(DimCustomer[First Purchase Date]), MONTH(DimCustomer[First Purchase Date]), 1))
+		dataType: dateTime
+		formatString: yyyy-mm
+		lineageTag: ff2f84f4-63b2-46ca-aebb-f18a173a858f
+		summarizeBy: none
+
+	column 'Age Band' = SWITCH(TRUE(), DimCustomer[Age] < 25, "18-24", DimCustomer[Age] < 35, "25-34", DimCustomer[Age] < 45, "35-44", DimCustomer[Age] < 55, "45-54", "55+")
+		dataType: string
+		lineageTag: 7d36f9d6-35a7-46a4-a1e9-f782ddec8e03
+		summarizeBy: none
+
+	column 'Customer Segment' =
+			VAR Orders = CALCULATE(DISTINCTCOUNT(FactSales[OrderID]))
+			VAR Spend = CALCULATE(SUM(FactSales[Revenue]))
+			RETURN SWITCH(TRUE(), Orders = 0, "No Purchase", Orders >= 4 && Spend >= 50000, "Champion", Orders >= 4, "Loyal", Orders >= 2, "Repeat", "One-time")
+		dataType: string
+		lineageTag: feca8cc1-5f9d-485e-ae82-6a6af13a2cad
+		summarizeBy: none
+
+	partition DimCustomer = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimCustomer.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CustomerKey", Int64.Type}, {"CustomerName", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"SignupDate", type date}, {"GeographyKey", Int64.Type}}, "en-US")
+				in
+				    Typed
+

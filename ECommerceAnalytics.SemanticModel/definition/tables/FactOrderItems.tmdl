@@ -1,0 +1,107 @@
+table FactOrderItems
+	lineageTag: d9986852-0abe-49aa-a765-5855301ce719
+
+	column OrderItemID
+		dataType: int64
+		lineageTag: 8522427b-6c69-4ed6-8d8e-32229bb4c915
+		summarizeBy: none
+		sourceColumn: OrderItemID
+
+	column OrderID
+		dataType: string
+		lineageTag: 8e37673e-4462-458a-b893-4c37e4af1482
+		summarizeBy: none
+		sourceColumn: OrderID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 75ca1185-b4fb-4c8b-8770-88c2a39a8513
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: c75c7741-8e39-4950-ba21-8d8aa2d00b11
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: f32d30a2-2e4d-4958-aa8c-3a900e525524
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: 31bf61e1-95fd-43f5-98fa-2a49a2d6a94a
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column PaymentKey
+		dataType: int64
+		isHidden
+		lineageTag: e4f5dedd-e95d-43c1-9dbe-0f2637bf8a71
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+	column ShippingKey
+		dataType: int64
+		isHidden
+		lineageTag: 86dca2ba-efea-42dc-8d71-03afb1d695ea
+		summarizeBy: none
+		sourceColumn: ShippingKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 6ca229e3-19c3-407b-834a-a1547cfe7beb
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column CampaignKey
+		dataType: int64
+		isHidden
+		lineageTag: 59b36241-ab9a-4ada-a563-25725c35c018
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+	column Quantity
+		dataType: int64
+		lineageTag: 07a00d9e-3c7b-40c1-9f0c-2d4dbba6efce
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 5ac4092a-1091-4678-9aef-c6d4504668b5
+		summarizeBy: none
+		sourceColumn: UnitPrice
+
+	column DiscountPct
+		dataType: double
+		lineageTag: da972743-9183-476e-9155-a8d9a29456f6
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+	column OrderStatus
+		dataType: string
+		lineageTag: 21e797d3-b1dc-4fe5-9564-3ca54d71fc34
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+	partition FactOrderItems = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactOrderItems.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"OrderItemID", Int64.Type}, {"OrderID", type text}, {"Date", type date}, {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"PaymentKey", Int64.Type}, {"ShippingKey", Int64.Type}, {"ChannelKey", Int64.Type}, {"CampaignKey", Int64.Type}, {"Quantity", Int64.Type}, {"UnitPrice", type number}, {"DiscountPct", type number}, {"OrderStatus", type text}}, "en-US")
+				in
+				    Typed
+

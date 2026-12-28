@@ -1,0 +1,41 @@
+table FactCustomerActivity
+	lineageTag: eff7b722-ad87-4264-a59d-80e6e4a1a022
+
+	column ActivityID
+		dataType: int64
+		lineageTag: 2431566f-c18a-4c72-bd96-6530892dabf1
+		summarizeBy: none
+		sourceColumn: ActivityID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6d768175-1d9f-4d19-a7b8-bd6510a01ba0
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 33b1525b-2cbb-47e6-94a6-ca6aa2b33252
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ActivityType
+		dataType: string
+		lineageTag: 5212be7a-f91c-408c-9a48-1d585e71ceb9
+		summarizeBy: none
+		sourceColumn: ActivityType
+
+	partition FactCustomerActivity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactCustomerActivity.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ActivityID", Int64.Type}, {"Date", type date}, {"CustomerKey", Int64.Type}, {"ActivityType", type text}}, "en-US")
+				in
+				    Typed
+

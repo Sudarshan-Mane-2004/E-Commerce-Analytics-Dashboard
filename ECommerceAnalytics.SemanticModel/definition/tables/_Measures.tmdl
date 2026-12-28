@@ -1,0 +1,534 @@
+table _Measures
+	lineageTag: 38f9e853-69e0-482f-b7eb-1e63fdc3e1a8
+
+	measure 'Total Revenue' = SUM(FactSales[Revenue])
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: 4763ba2a-a24c-46d5-9ab6-282bec5e5c67
+
+	measure 'Gross Sales' = SUM(FactSales[GrossAmount])
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: b7f5a690-641e-4cdb-8efa-5f714f6c30ef
+
+	measure 'Total Cost' = SUM(FactSales[Cost])
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: eb09c3ee-cd3b-4b0c-bfb3-95aab32c5b3f
+
+	measure 'Total Profit' = [Total Revenue] - [Total Cost]
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: efd2c45b-eb47-40e9-98b1-2c83812faf1a
+
+	measure 'Total Orders' = DISTINCTCOUNT(FactSales[OrderID])
+		formatString: #,0
+		displayFolder: 01 Basic
+		lineageTag: 6018539c-502e-4d61-aab0-14b282d2c625
+
+	measure 'Total Customers' = DISTINCTCOUNT(FactSales[CustomerKey])
+		formatString: #,0
+		displayFolder: 01 Basic
+		lineageTag: cb66556c-38a0-46e9-a479-30fbe2629f4c
+
+	measure 'Total Quantity' = SUM(FactSales[Quantity])
+		formatString: #,0
+		displayFolder: 01 Basic
+		lineageTag: e3d9bd41-2105-4485-932f-b479438d5d62
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue], [Total Orders])
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: 0268ed0b-c4d2-41e6-8731-154a43134d7b
+
+	measure 'Average Selling Price' = DIVIDE([Total Revenue], [Total Quantity])
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: ed91e38c-242d-4e6e-a9d7-ecbab0e3e2cb
+
+	measure 'Average Line Value' = AVERAGEX(FactSales, FactSales[Revenue])
+		formatString: "₹"#,0
+		displayFolder: 01 Basic
+		lineageTag: a7e9d210-e84b-42be-a4f5-4f349c1d3f94
+
+	measure 'Gross Profit Margin %' = DIVIDE([Total Profit], [Total Revenue])
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+		lineageTag: 957da511-9c2e-49c6-a28c-cd07d27f48f5
+
+	measure 'Shipping Cost' = CALCULATE(SUM(FactOrders[ShippingCost]), FactOrders[OrderStatus] = "Completed")
+		formatString: "₹"#,0
+		displayFolder: 02 Profitability
+		lineageTag: 2266bc2c-217c-414e-9800-9c859a2a305c
+
+	measure 'Contribution After Marketing and Shipping' = [Total Profit] - [Shipping Cost] - [Marketing Spend]
+		formatString: "₹"#,0
+		displayFolder: 02 Profitability
+		lineageTag: 400bd2da-7387-4360-b13a-847dded4ab74
+
+	measure 'Contribution Margin %' = DIVIDE([Contribution After Marketing and Shipping], [Total Revenue])
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+		lineageTag: 4a7ae2c9-af9b-4446-914e-1afcbb38be93
+
+	measure 'Profit per Order' = DIVIDE([Total Profit], [Total Orders])
+		formatString: "₹"#,0
+		displayFolder: 02 Profitability
+		lineageTag: acf01a9f-66fc-4874-b8e7-17fa5bfee8d0
+
+	measure 'Revenue per Customer' = DIVIDE([Total Revenue], [Total Customers])
+		formatString: "₹"#,0
+		displayFolder: 02 Profitability
+		lineageTag: beadcf29-cf6b-437b-a41e-f32045ad9958
+
+	measure 'Discount Amount' = SUM(FactSales[DiscountAmount])
+		formatString: "₹"#,0
+		displayFolder: 02 Profitability
+		lineageTag: 312e8f96-46cb-4fb2-a5c8-ed1589218b52
+
+	measure 'Discount %' = DIVIDE([Discount Amount], [Gross Sales])
+		formatString: 0.0%
+		displayFolder: 02 Profitability
+		lineageTag: 65cbb602-b7f2-4d4f-bcfa-56fce9597f39
+
+	measure 'Line Profit (Iterator)' = SUMX(FactSales, FactSales[Revenue] - FactSales[Cost])
+		formatString: "₹"#,0
+		displayFolder: 02 Profitability
+		lineageTag: 8aa0441c-fb3b-4d2a-8e0a-45c97173ac8a
+
+	measure 'Last Data Date' = CALCULATE(MAX(FactSales[Date]), ALL(FactSales))
+		formatString: yyyy-mm-dd
+		displayFolder: 03 Time Intelligence
+		lineageTag: ea712d51-3bfb-4141-9d96-7b2fd1a1aa07
+
+	measure 'Anchor Date' = MIN(MAX(DimDate[Date]), [Last Data Date])
+		formatString: yyyy-mm-dd
+		displayFolder: 03 Time Intelligence
+		lineageTag: d630ebd7-dace-46e9-97e8-211cb29af215
+
+	measure 'MTD Revenue' =
+			VAR d = [Anchor Date]
+			RETURN CALCULATE(CALCULATE([Total Revenue], DATESMTD(DimDate[Date])), FILTER(ALL(DimDate), DimDate[Date] = d))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: a3219627-d4c4-449f-ad2d-28cc331735f6
+
+	measure 'QTD Revenue' =
+			VAR d = [Anchor Date]
+			RETURN CALCULATE(CALCULATE([Total Revenue], DATESQTD(DimDate[Date])), FILTER(ALL(DimDate), DimDate[Date] = d))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: 339b5562-8142-48c7-a345-2ad2841b5c99
+
+	measure 'YTD Revenue' =
+			VAR d = [Anchor Date]
+			RETURN CALCULATE(CALCULATE([Total Revenue], DATESYTD(DimDate[Date])), FILTER(ALL(DimDate), DimDate[Date] = d))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: f2704803-805b-462b-89d1-608dbb782709
+
+	measure 'Previous Month Revenue' = CALCULATE([Total Revenue], DATEADD(DimDate[Date], -1, MONTH))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: 993c4819-a1f3-4202-bdb5-90831b5217f8
+
+	measure 'Previous Year Revenue' = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(CALCULATETABLE(VALUES(DimDate[Date]), KEEPFILTERS(DimDate[HasData] = 1))))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: 660358a3-ee75-4962-8ce2-49fb30bb88ae
+
+	measure 'MoM Growth %' =
+			VAR d = [Anchor Date]
+			VAR Cur = CALCULATE([Total Revenue], FILTER(VALUES(DimDate[Date]), DimDate[Date] > EOMONTH(d, -1) && DimDate[Date] <= d))
+			VAR Prev = CALCULATE([Total Revenue], DATEADD(FILTER(VALUES(DimDate[Date]), DimDate[Date] > EOMONTH(d, -1) && DimDate[Date] <= d), -1, MONTH))
+			RETURN IF(Prev > 0, DIVIDE(Cur - Prev, Prev))
+		formatString: 0.0%
+		displayFolder: 03 Time Intelligence
+		lineageTag: 77771b98-3f24-4c5f-828a-8ebe3d33503f
+
+	measure 'YoY Growth %' =
+			VAR d = [Anchor Date]
+			VAR Cur = CALCULATE([Total Revenue], FILTER(VALUES(DimDate[Date]), YEAR(DimDate[Date]) = YEAR(d) && DimDate[Date] <= d))
+			VAR Prev = CALCULATE([Total Revenue], SAMEPERIODLASTYEAR(FILTER(VALUES(DimDate[Date]), YEAR(DimDate[Date]) = YEAR(d) && DimDate[Date] <= d)))
+			RETURN IF(Prev > 0, DIVIDE(Cur - Prev, Prev))
+		formatString: 0.0%
+		displayFolder: 03 Time Intelligence
+		lineageTag: 6cee5398-8439-47ec-8301-766a16d96aa3
+
+	measure 'Profit YoY Growth %' =
+			VAR d = [Anchor Date]
+			VAR Cur = CALCULATE([Total Profit], FILTER(VALUES(DimDate[Date]), YEAR(DimDate[Date]) = YEAR(d) && DimDate[Date] <= d))
+			VAR Prev = CALCULATE([Total Profit], SAMEPERIODLASTYEAR(FILTER(VALUES(DimDate[Date]), YEAR(DimDate[Date]) = YEAR(d) && DimDate[Date] <= d)))
+			RETURN IF(Prev > 0, DIVIDE(Cur - Prev, Prev))
+		formatString: 0.0%
+		displayFolder: 03 Time Intelligence
+		lineageTag: 980c0916-064f-4133-adba-80fa520210a8
+
+	measure 'Rolling 3M Revenue' =
+			VAR d = [Anchor Date]
+			RETURN CALCULATE([Total Revenue], DATESINPERIOD(DimDate[Date], d, -3, MONTH))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: f3a27987-044b-4fef-a0c6-b93647d04488
+
+	measure 'Rolling 6M Revenue' =
+			VAR d = [Anchor Date]
+			RETURN CALCULATE([Total Revenue], DATESINPERIOD(DimDate[Date], d, -6, MONTH))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: 2feaeeba-6299-4635-97f4-b87ff1c4fa60
+
+	measure 'Rolling 12M Revenue' =
+			VAR d = [Anchor Date]
+			RETURN CALCULATE([Total Revenue], DATESINPERIOD(DimDate[Date], d, -12, MONTH))
+		formatString: "₹"#,0
+		displayFolder: 03 Time Intelligence
+		lineageTag: c928de4a-bd42-41e1-8bb0-b1b9d43ea30d
+
+	measure 'Product Rank' = IF(HASONEVALUE(DimProduct[ProductName]) && [Total Revenue] > 0, RANKX(ALLSELECTED(DimProduct[ProductName]), [Total Revenue]))
+		formatString: #,0
+		displayFolder: 04 Ranking
+		lineageTag: f73f191e-0fa6-4c50-907a-ee763f57ca43
+
+	measure 'Customer Rank' = IF(HASONEVALUE(DimCustomer[CustomerName]) && [Total Revenue] > 0, RANKX(ALLSELECTED(DimCustomer[CustomerName]), [Total Revenue]))
+		formatString: #,0
+		displayFolder: 04 Ranking
+		lineageTag: 99e98c7b-961c-4901-81cb-c2e7aef88d1e
+
+	measure 'Category Rank' = IF(ISINSCOPE(DimCategory[Category]), RANKX(ALLSELECTED(DimCategory[Category]), [Total Revenue]))
+		formatString: #,0
+		displayFolder: 04 Ranking
+		lineageTag: 97569a2e-ea74-4a4e-942b-b4caab3381b9
+
+	measure 'Top 5 Product Revenue' = CALCULATE([Total Revenue], KEEPFILTERS(TOPN(5, ALLSELECTED(DimProduct[ProductName]), [Total Revenue], DESC)))
+		formatString: "₹"#,0
+		displayFolder: 04 Ranking
+		lineageTag: 47011ee4-a581-4755-83e3-9fc800020de1
+
+	measure 'Top 10 Product Revenue' = CALCULATE([Total Revenue], KEEPFILTERS(TOPN(10, ALLSELECTED(DimProduct[ProductName]), [Total Revenue], DESC)))
+		formatString: "₹"#,0
+		displayFolder: 04 Ranking
+		lineageTag: 9ac13ab9-e04e-4ee5-a806-f928531b76c9
+
+	measure 'Bottom 10 Product Revenue' = CALCULATE([Total Revenue], KEEPFILTERS(TOPN(10, FILTER(ALLSELECTED(DimProduct[ProductName]), [Total Revenue] > 0), [Total Revenue], ASC)))
+		formatString: "₹"#,0
+		displayFolder: 04 Ranking
+		lineageTag: 733b4285-e9de-4b67-8278-5d48cb1ceac6
+
+	measure 'Top 10 Customer Revenue' = CALCULATE([Total Revenue], KEEPFILTERS(TOPN(10, ALLSELECTED(DimCustomer[CustomerName]), [Total Revenue], DESC)))
+		formatString: "₹"#,0
+		displayFolder: 04 Ranking
+		lineageTag: cd1c8616-833b-4260-9f18-2497aa29e8c9
+
+	measure 'Selected Top N' = SELECTEDVALUE('Top N'[N], 10)
+		formatString: #,0
+		displayFolder: 04 Ranking
+		lineageTag: 58e8b710-71d4-4482-8de5-7cebd01faee0
+
+	measure 'Top N Revenue' = IF([Product Rank] <= [Selected Top N], [Total Revenue])
+		formatString: "₹"#,0
+		displayFolder: 04 Ranking
+		lineageTag: 9206bd8b-20cb-4a59-8430-97dd9bb2c642
+
+	measure 'Sales Contribution %' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLSELECTED()))
+		formatString: 0.0%
+		displayFolder: 04 Ranking
+		lineageTag: faa5d680-8d4f-49a5-8146-c391985ba1d7
+
+	measure 'Share within Subcategory %' = IF(ISINSCOPE(DimProduct[ProductName]), DIVIDE([Total Revenue], CALCULATE([Total Revenue], ALLEXCEPT(DimProduct, DimProduct[SubCategoryKey]))))
+		formatString: 0.0%
+		displayFolder: 04 Ranking
+		lineageTag: 616320c3-8da3-47af-bff5-62e668eac01b
+
+	measure 'Pareto Cumulative %' =
+			VAR r = [Total Revenue]
+			RETURN IF(r > 0, DIVIDE(SUMX(FILTER(ALLSELECTED(DimProduct[ProductName]), [Total Revenue] >= r), [Total Revenue]), CALCULATE([Total Revenue], ALLSELECTED(DimProduct[ProductName]))))
+		formatString: 0.0%
+		displayFolder: 04 Ranking
+		lineageTag: 2ec3ac44-72fa-4427-b749-2c7ecaa3dcb4
+
+	measure 'New Customers' =
+			VAR StartD = MIN(DimDate[Date])
+			RETURN COUNTROWS(FILTER(VALUES(FactSales[CustomerKey]), LOOKUPVALUE(DimCustomer[First Purchase Date], DimCustomer[CustomerKey], FactSales[CustomerKey]) >= StartD))
+		formatString: #,0
+		displayFolder: 05 Customer
+		lineageTag: 8560c4fa-1638-417a-84cb-fba174c4a98f
+
+	measure 'Returning Customers' = [Total Customers] - [New Customers]
+		formatString: #,0
+		displayFolder: 05 Customer
+		lineageTag: 2f3e775c-6185-438c-b56d-85054edf8799
+
+	measure 'Repeat Purchase Rate %' = DIVIDE(COUNTROWS(FILTER(VALUES(FactSales[CustomerKey]), CALCULATE(DISTINCTCOUNT(FactSales[OrderID])) > 1)), [Total Customers])
+		formatString: 0.0%
+		displayFolder: 05 Customer
+		lineageTag: 48286938-afed-4309-9403-f22983286d83
+
+	measure 'Average Purchase Frequency' = DIVIDE([Total Orders], [Total Customers])
+		formatString: 0.00
+		displayFolder: 05 Customer
+		lineageTag: 6684a744-6d14-495b-aca6-f783ef13c1de
+
+	measure 'Customer Lifetime Value' = CALCULATE(DIVIDE([Total Profit], [Total Customers]), REMOVEFILTERS(DimDate))
+		formatString: "₹"#,0
+		displayFolder: 05 Customer
+		lineageTag: b2d3922a-0ed3-4e9f-9efd-c45fa8e46d08
+
+	measure 'Customer Retention Rate %' =
+			VAR d = [Anchor Date]
+			VAR Cur = CALCULATETABLE(VALUES(FactSales[CustomerKey]), DATESINPERIOD(DimDate[Date], d, -3, MONTH))
+			VAR Prev = CALCULATETABLE(VALUES(FactSales[CustomerKey]), DATESINPERIOD(DimDate[Date], EDATE(d, -3), -3, MONTH))
+			RETURN DIVIDE(COUNTROWS(INTERSECT(Prev, Cur)), COUNTROWS(Prev))
+		formatString: 0.0%
+		displayFolder: 05 Customer
+		lineageTag: 5bfd9d8c-174d-4fd7-b434-3c4fe9a46402
+
+	measure 'Cohort Retention %' =
+			VAR o = SELECTEDVALUE('Cohort Offset'[Offset])
+			VAR c = SELECTEDVALUE(DimCustomer[Cohort Month])
+			VAR t = EDATE(c, o)
+			VAR Size = CALCULATE([Total Customers], REMOVEFILTERS(DimDate))
+			VAR Active = CALCULATE([Total Customers], FILTER(ALL(DimDate), YEAR(DimDate[Date]) = YEAR(t) && MONTH(DimDate[Date]) = MONTH(t)))
+			RETURN IF(NOT ISBLANK(c) && t <= [Last Data Date], DIVIDE(Active, Size))
+		formatString: 0.0%
+		displayFolder: 05 Customer
+		lineageTag: f7dee206-db7c-45a6-8a94-5f62ac66c017
+
+	measure Signups = CALCULATE(COUNTROWS(DimCustomer), USERELATIONSHIP(DimCustomer[SignupDate], DimDate[Date]))
+		formatString: #,0
+		displayFolder: 05 Customer
+		lineageTag: 3da8b8af-a7f2-4751-b1b5-c2218bd370c1
+
+	measure 'Active Users' = DISTINCTCOUNT(FactCustomerActivity[CustomerKey])
+		formatString: #,0
+		displayFolder: 05 Customer
+		lineageTag: 899b7f29-61be-4384-86a2-312a5940383f
+
+	measure 'Support Tickets' = CALCULATE(COUNTROWS(FactCustomerActivity), FactCustomerActivity[ActivityType] = "Support Ticket")
+		formatString: #,0
+		displayFolder: 05 Customer
+		lineageTag: cafc451c-675c-4fe6-a97d-b352ca36e817
+
+	measure 'Total Visitors' = COUNTROWS(FactWebsiteSessions)
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: e56c9c06-b128-4f9c-b8cb-7cc924b1aa70
+
+	measure 'Product Views' = SUM(FactWebsiteSessions[ProductViewed])
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: 4518c155-dc58-44a8-8cf8-2045a5a7f879
+
+	measure 'Add to Cart' = SUM(FactWebsiteSessions[AddedToCart])
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: 70825ab0-d4ff-41c3-81f3-8c417b43ecc7
+
+	measure 'Checkout Initiated' = SUM(FactWebsiteSessions[CheckoutStarted])
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: 401c0ded-1ab6-4792-aa68-0736e51aeea5
+
+	measure 'Payment Initiated' = SUM(FactWebsiteSessions[PaymentStarted])
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: e2090205-5006-49f1-a8ed-97d1445d4443
+
+	measure 'Completed Purchases' = SUM(FactWebsiteSessions[Purchased])
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: 9abe643c-9153-4554-8215-be0aa908bc6d
+
+	measure 'Visitor to View %' = DIVIDE([Product Views], [Total Visitors])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 4e4bdb25-1fa2-4073-aebd-51f56e717560
+
+	measure 'View to Cart %' = DIVIDE([Add to Cart], [Product Views])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 41c8f951-688d-47a3-a1c2-22461f449370
+
+	measure 'Cart to Checkout %' = DIVIDE([Checkout Initiated], [Add to Cart])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: bed871d4-f745-4346-8c7c-9c215d51c999
+
+	measure 'Checkout to Payment %' = DIVIDE([Payment Initiated], [Checkout Initiated])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: fa932123-13cd-4c9e-944f-081b36e3605e
+
+	measure 'Payment to Purchase %' = DIVIDE([Completed Purchases], [Payment Initiated])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 1be110a2-fb80-4a73-bf2b-5dab4a7d578d
+
+	measure 'Overall Conversion %' = DIVIDE([Completed Purchases], [Total Visitors])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 4c5e5baf-cba5-447c-8671-94ed6531dfba
+
+	measure 'Cart Abandonment %' = 1 - DIVIDE([Completed Purchases], [Add to Cart])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 1d70785b-5b1d-4ca5-ac98-9d95010d4fa9
+
+	measure 'Checkout Abandonment %' = 1 - DIVIDE([Completed Purchases], [Checkout Initiated])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 5ebeb4cf-9e7d-45e3-9d60-2c027a71094a
+
+	measure 'Funnel Value' = SWITCH(SELECTEDVALUE('Funnel Stage'[StageNo]), 1, [Total Visitors], 2, [Product Views], 3, [Add to Cart], 4, [Checkout Initiated], 5, [Payment Initiated], 6, [Completed Purchases])
+		formatString: #,0
+		displayFolder: 06 Funnel
+		lineageTag: a7bc15f2-838d-4613-a130-df9293123a36
+
+	measure 'Stage Conversion %' =
+			VAR s = SELECTEDVALUE('Funnel Stage'[StageNo])
+			RETURN IF(s > 1, DIVIDE([Funnel Value], CALCULATE([Funnel Value], REMOVEFILTERS('Funnel Stage'), 'Funnel Stage'[StageNo] = s - 1)))
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: d3f8897e-ffb2-48fb-9223-5be78f6d7105
+
+	measure 'Funnel Drop-off %' = IF(NOT ISBLANK([Stage Conversion %]), 1 - [Stage Conversion %])
+		formatString: 0.0%
+		displayFolder: 06 Funnel
+		lineageTag: 393c77e1-5092-43b0-b1ad-a7fab5935667
+
+	measure 'Marketing Spend' =
+			VAR Visible = CALCULATETABLE(DimCampaign, TREATAS(VALUES(DimMarketingChannel[ChannelKey]), DimCampaign[ChannelKey]))
+			RETURN SUMX(Visible, VAR s = DimCampaign[StartDate] VAR e = DimCampaign[EndDate]
+			    VAR Days = COUNTROWS(FILTER(VALUES(DimDate[Date]), DimDate[Date] >= s && DimDate[Date] <= e))
+			    RETURN DIVIDE(DimCampaign[Spend] * Days, INT(e - s) + 1))
+		formatString: "₹"#,0
+		displayFolder: 07 Marketing
+		lineageTag: 9c22a446-3d62-4e4d-ade9-c649dd6326bf
+
+	measure 'Campaign Revenue' = CALCULATE([Total Revenue], KEEPFILTERS(DimCampaign[CampaignKey] <> 0))
+		formatString: "₹"#,0
+		displayFolder: 07 Marketing
+		lineageTag: 7ae1743f-6fec-4c79-942d-6094221bcac6
+
+	measure 'Campaign Profit' = CALCULATE([Total Profit], KEEPFILTERS(DimCampaign[CampaignKey] <> 0))
+		formatString: "₹"#,0
+		displayFolder: 07 Marketing
+		lineageTag: 5602e193-e4e0-47bd-940e-bdf267b7e3d9
+
+	measure 'Marketing ROI %' = DIVIDE([Campaign Profit] - [Marketing Spend], [Marketing Spend])
+		formatString: 0.0%
+		displayFolder: 07 Marketing
+		lineageTag: f071e758-5e85-46ef-9fd0-aa9fbe532b52
+
+	measure 'Customer Acquisition Cost' = DIVIDE([Marketing Spend], [New Customers])
+		formatString: "₹"#,0
+		displayFolder: 07 Marketing
+		lineageTag: c0b9ed5a-4176-434f-80c0-85551363ffa4
+
+	measure 'Revenue Forecast' =
+			VAR LastD = [Last Data Date]
+			VAR Recent = CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] > EDATE(LastD, -12) && DimDate[Date] <= LastD))
+			VAR Prior = CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] > EDATE(LastD, -24) && DimDate[Date] <= EDATE(LastD, -12)))
+			VAR g = DIVIDE(Recent, Prior, 1)
+			VAR Future = FILTER(VALUES(DimDate[Date]), DimDate[Date] > LastD)
+			RETURN IF(NOT ISEMPTY(Future), SUMX(Future, VAR x = DimDate[Date] RETURN CALCULATE([Total Revenue], FILTER(ALL(DimDate), DimDate[Date] = EDATE(x, -12))) * g))
+		formatString: "₹"#,0
+		displayFolder: 08 Advanced
+		lineageTag: 3a9647d9-7d7b-45dd-83e7-e25ada09cd4b
+
+	measure 'Profit Forecast' =
+			VAR LastD = [Last Data Date]
+			VAR Recent = CALCULATE([Total Profit], FILTER(ALL(DimDate), DimDate[Date] > EDATE(LastD, -12) && DimDate[Date] <= LastD))
+			VAR Prior = CALCULATE([Total Profit], FILTER(ALL(DimDate), DimDate[Date] > EDATE(LastD, -24) && DimDate[Date] <= EDATE(LastD, -12)))
+			VAR g = DIVIDE(Recent, Prior, 1)
+			VAR Future = FILTER(VALUES(DimDate[Date]), DimDate[Date] > LastD)
+			RETURN IF(NOT ISEMPTY(Future), SUMX(Future, VAR x = DimDate[Date] RETURN CALCULATE([Total Profit], FILTER(ALL(DimDate), DimDate[Date] = EDATE(x, -12))) * g))
+		formatString: "₹"#,0
+		displayFolder: 08 Advanced
+		lineageTag: 0cf96a3c-a7dc-4e9f-8fc6-66ff42bdc29d
+
+	measure 'Returned Units' = CALCULATE([Total Quantity], FactSales[IsReturned] = 1)
+		formatString: #,0
+		displayFolder: 08 Advanced
+		lineageTag: ce7e6e52-ff8e-478d-8c26-9d167ef8f178
+
+	measure 'Return Rate %' = DIVIDE([Returned Units], [Total Quantity])
+		formatString: 0.0%
+		displayFolder: 08 Advanced
+		lineageTag: 68227a3c-a4c8-448f-80ba-946958bf0b80
+
+	measure 'Cancelled Orders' = CALCULATE(COUNTROWS(FactOrders), FactOrders[OrderStatus] = "Cancelled")
+		formatString: #,0
+		displayFolder: 08 Advanced
+		lineageTag: cf3489f0-1434-427e-84ce-ec28a1946d1b
+
+	measure 'Cancellation Rate %' = DIVIDE([Cancelled Orders], COUNTROWS(FactOrders))
+		formatString: 0.0%
+		displayFolder: 08 Advanced
+		lineageTag: 89842fe1-75ee-4410-b488-29db64c0c311
+
+	measure 'Ordered Units (All Status)' = SUM(FactOrderItems[Quantity])
+		formatString: #,0
+		displayFolder: 08 Advanced
+		lineageTag: 51692aaf-bc18-484a-ab77-6fc8ffd857e7
+
+	measure 'Shipped Orders' = CALCULATE(COUNTROWS(FactOrders), USERELATIONSHIP(FactOrders[ShipDate], DimDate[Date]), NOT ISBLANK(FactOrders[ShipDate]))
+		formatString: #,0
+		displayFolder: 08 Advanced
+		lineageTag: 630e7599-63e3-45cb-b4c7-6850e397f38f
+
+	measure 'Selected KPI' = SWITCH(SELECTEDVALUE('KPI Selector'[KPI], "Revenue"), "Revenue", [Total Revenue], "Profit", [Total Profit], "Orders", [Total Orders], "Customers", [Total Customers], "Units", [Total Quantity])
+		formatString: #,0
+		displayFolder: 08 Advanced
+		lineageTag: 30d082ab-d7cd-48be-925e-62f6aad03e76
+
+	measure 'Scenario Extra Discount' = SELECTEDVALUE('Discount Scenario'[Discount], 0)
+		formatString: 0.0%
+		displayFolder: 08 Advanced
+		lineageTag: d7d3df40-5e34-46cf-bd28-454b9c46fa9f
+
+	measure 'Scenario Revenue' = [Total Revenue] - [Gross Sales] * [Scenario Extra Discount]
+		formatString: "₹"#,0
+		displayFolder: 08 Advanced
+		lineageTag: aad56735-b5ff-4cf2-8e03-b675dba44480
+
+	measure 'Scenario Profit' = [Scenario Revenue] - [Total Cost]
+		formatString: "₹"#,0
+		displayFolder: 08 Advanced
+		lineageTag: 5e0deb44-dd4c-4a39-a30e-b154abfe04b4
+
+	measure 'Title Page 1' = "Executive Sales Overview | " & FORMAT(MIN(DimDate[Date]), "mmm yyyy") & " to " & FORMAT([Anchor Date], "mmm yyyy")
+		displayFolder: 09 Titles
+		lineageTag: 05056017-2652-42d4-8ecd-611c70e084c0
+
+	measure 'Title Page 2' = "Sales and Product Performance | " & FORMAT(MIN(DimDate[Date]), "mmm yyyy") & " to " & FORMAT([Anchor Date], "mmm yyyy")
+		displayFolder: 09 Titles
+		lineageTag: 7bb46fdd-0a57-49c8-9f6c-568760fa5dcd
+
+	measure 'Title Page 3' = "Customer and Funnel Analysis | " & FORMAT(MIN(DimDate[Date]), "mmm yyyy") & " to " & FORMAT([Anchor Date], "mmm yyyy")
+		displayFolder: 09 Titles
+		lineageTag: 6e679fb1-ec00-43f1-927a-e1cf1facb868
+
+	measure 'Title Page 4' = "Advanced Business Intelligence | " & FORMAT(MIN(DimDate[Date]), "mmm yyyy") & " to " & FORMAT([Anchor Date], "mmm yyyy")
+		displayFolder: 09 Titles
+		lineageTag: 2c25a460-df17-46bf-aac6-5c5389f3ec4f
+
+	measure 'Title Product Detail' = "Product Detail: " & SELECTEDVALUE(DimProduct[ProductName], "All products")
+		displayFolder: 09 Titles
+		lineageTag: a70aec49-ae06-4505-a395-b167b8c14568
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 81abfe99-4f3c-402a-93c6-1dc693e90ea1
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

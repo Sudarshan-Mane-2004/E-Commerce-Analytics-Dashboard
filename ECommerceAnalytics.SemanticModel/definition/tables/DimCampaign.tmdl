@@ -1,0 +1,58 @@
+table DimCampaign
+	lineageTag: 2e15f90c-3bc8-4753-a4ff-57e90382416a
+
+	column CampaignKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: e936baa5-dcdc-49d3-9ae1-f3af829aeedf
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+	column Campaign
+		dataType: string
+		lineageTag: c22f7539-753f-45b5-af59-a7962c7ff489
+		summarizeBy: none
+		sourceColumn: Campaign
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 34893a41-d469-4ff0-bf43-926fead0fc97
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column StartDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 090a5aa2-7f42-45f5-b050-03f27e76d837
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 72fc84cd-1872-4c00-82ea-437cf4026511
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Spend
+		dataType: double
+		lineageTag: f2fa8d73-3901-4f4e-b940-fdf8733b1a9d
+		summarizeBy: none
+		sourceColumn: Spend
+
+	partition DimCampaign = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimCampaign.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CampaignKey", Int64.Type}, {"Campaign", type text}, {"ChannelKey", Int64.Type}, {"StartDate", type date}, {"EndDate", type date}, {"Spend", type number}}, "en-US")
+				in
+				    Typed
+

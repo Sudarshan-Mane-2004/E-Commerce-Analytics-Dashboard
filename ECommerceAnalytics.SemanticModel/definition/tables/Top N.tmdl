@@ -1,0 +1,17 @@
+table 'Top N'
+	lineageTag: 84301aa6-5c32-435c-8f10-a7d4c1e8a0cd
+
+	column N
+		dataType: int64
+		lineageTag: c451bf62-9bea-44e3-b8b3-b4a23cfe8a04
+		summarizeBy: none
+		sourceColumn: N
+
+	partition 'Top N' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [N = Int64.Type], {{5}, {10}, {15}, {20}, {25}})
+				in
+				    Source
+

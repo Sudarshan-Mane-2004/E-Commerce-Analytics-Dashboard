@@ -1,0 +1,40 @@
+table DimGeography
+	lineageTag: b035d3bb-adfb-42e8-ab58-78ae3900b82e
+
+	column GeographyKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: e4d75ffa-22fe-4e4b-a7e4-704dbcc5bc5f
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column City
+		dataType: string
+		lineageTag: 843fb190-2693-4772-919d-3203acba2bfe
+		summarizeBy: none
+		sourceColumn: City
+
+	column State
+		dataType: string
+		lineageTag: f7422cbb-0404-4298-934c-886901ec1392
+		summarizeBy: none
+		sourceColumn: State
+
+	column RegionKey
+		dataType: int64
+		isHidden
+		lineageTag: 4c8a9303-8fda-4a58-aa73-36d1102e49b9
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+	partition DimGeography = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimGeography.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"GeographyKey", Int64.Type}, {"City", type text}, {"State", type text}, {"RegionKey", Int64.Type}}, "en-US")
+				in
+				    Typed
+

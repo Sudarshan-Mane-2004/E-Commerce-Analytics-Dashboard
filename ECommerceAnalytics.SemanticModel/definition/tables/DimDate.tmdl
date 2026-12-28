@@ -1,0 +1,63 @@
+table DimDate
+	lineageTag: 2392782b-75f3-485d-b0cd-0de8fddf55a9
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 4827e948-924c-4ce6-af67-bbcbc0d1261f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		lineageTag: c4edc37c-17fb-4e6a-9423-79ae86ebe50e
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Quarter
+		dataType: string
+		lineageTag: 1150c2eb-8693-4f21-8bd7-bfeb2a1a487e
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	column MonthNo
+		dataType: int64
+		isHidden
+		lineageTag: 4190b3f2-6002-4e76-bd70-ed243950a95e
+		summarizeBy: none
+		sourceColumn: MonthNo
+
+	column Month
+		dataType: string
+		lineageTag: 4ed0cfbf-9f07-4838-b73c-e1bfc1e4942a
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: MonthNo
+
+	column YearMonth
+		dataType: string
+		lineageTag: 10341423-aeb8-4775-80c7-8675204d4faf
+		summarizeBy: none
+		sourceColumn: YearMonth
+
+	column HasData
+		dataType: int64
+		isHidden
+		lineageTag: 47a22031-227d-443b-8c59-15863802d8b6
+		summarizeBy: none
+		sourceColumn: HasData
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimDate.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"Date", type date}, {"Year", Int64.Type}, {"Quarter", type text}, {"MonthNo", Int64.Type}, {"Month", type text}, {"YearMonth", type text}, {"HasData", Int64.Type}}, "en-US")
+				in
+				    Typed
+

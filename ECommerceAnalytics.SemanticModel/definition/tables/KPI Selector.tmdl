@@ -1,0 +1,17 @@
+table 'KPI Selector'
+	lineageTag: 726bc2a9-bdd6-42f3-8918-28619791ff79
+
+	column KPI
+		dataType: string
+		lineageTag: 74459692-cd86-428a-b8eb-cc4e12122bcb
+		summarizeBy: none
+		sourceColumn: KPI
+
+	partition 'KPI Selector' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [KPI = text], {{"Revenue"}, {"Profit"}, {"Orders"}, {"Customers"}, {"Units"}})
+				in
+				    Source
+

@@ -1,0 +1,17 @@
+table 'Cohort Offset'
+	lineageTag: bb352354-1b68-4d52-b3b3-05013e690c8c
+
+	column Offset
+		dataType: int64
+		lineageTag: e879b574-5ff9-4d13-8bd9-3fb563d9f077
+		summarizeBy: none
+		sourceColumn: Offset
+
+	partition 'Cohort Offset' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Offset = Int64.Type], {{0}, {1}, {2}, {3}, {4}, {5}, {6}, {7}, {8}, {9}, {10}, {11}, {12}})
+				in
+				    Source
+

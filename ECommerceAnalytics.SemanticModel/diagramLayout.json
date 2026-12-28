@@ -1,0 +1,286 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 2448.7873241832708,
+            "y": 541.381302659521
+          },
+          "nodeIndex": "_Measures",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2732.7873241832708,
+            "y": 639.381302659521
+          },
+          "nodeIndex": "Cohort Offset",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1580.3107883056277,
+            "y": 126.07487724180919
+          },
+          "nodeIndex": "DimCampaign",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 879.18177339918952
+          },
+          "nodeIndex": "DimCategory",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1881.470851810011,
+            "y": -50
+          },
+          "nodeIndex": "DimCustomer",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1913.0847799262233,
+            "y": 320.02429119873239
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1766.8218030932089,
+            "y": 1035.0256678902372
+          },
+          "nodeIndex": "DimGeography",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1474.3609135371278,
+            "y": 993.88806438150027
+          },
+          "nodeIndex": "DimMarketingChannel",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 939.598017727092,
+            "y": 700.95783276550355
+          },
+          "nodeIndex": "DimPayment",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 637.93427332547458,
+            "y": 791.05896066902278
+          },
+          "nodeIndex": "DimProduct",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 883.35743053179556,
+            "y": 1204.762605319042
+          },
+          "nodeIndex": "DimRegion",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 939.33292116052792,
+            "y": 463.38358982639261
+          },
+          "nodeIndex": "DimShipping",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 336.0811766292893,
+            "y": 883.733584855937
+          },
+          "nodeIndex": "DimSubCategory",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3016.7873241832708,
+            "y": 639.381302659521
+          },
+          "nodeIndex": "Discount Scenario",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2214.7873241832708,
+            "y": 102.95362601339639
+          },
+          "nodeIndex": "FactCustomerActivity",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1184.8260274935783,
+            "y": 891.57375814995589
+          },
+          "nodeIndex": "FactOrderItems",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1627.2816028685143,
+            "y": 627.57748964637551
+          },
+          "nodeIndex": "FactOrders",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1278.7102624877864,
+            "y": 388.85154520694357
+          },
+          "nodeIndex": "FactSales",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2008.1275459600497,
+            "y": 667.15191171021854
+          },
+          "nodeIndex": "FactWebsiteSessions",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3300.7873241832708,
+            "y": 627.381302659521
+          },
+          "nodeIndex": "Funnel Stage",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3584.7873241832708,
+            "y": 639.381302659521
+          },
+          "nodeIndex": "KPI Selector",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3868.7873241832708,
+            "y": 639.381302659521
+          },
+          "nodeIndex": "Top N",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

@@ -1,0 +1,98 @@
+table FactWebsiteSessions
+	lineageTag: 13b9a205-60a7-48af-bb57-1912d2f0f73b
+
+	column SessionID
+		dataType: int64
+		lineageTag: 7a7a5383-f83a-4bc6-abc5-467a20253315
+		summarizeBy: none
+		sourceColumn: SessionID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6457571c-b4f6-480e-8781-a3d39e188043
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 56b5df7f-c490-4774-95c1-521c4e1e2f83
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: 77a5deeb-1252-4e31-bead-57896366f50a
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 4fb6a5fb-afe4-4fa7-9c92-a0a4e88ca80f
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column CampaignKey
+		dataType: int64
+		isHidden
+		lineageTag: a13612c7-02a7-4946-8c4e-57587182b4cc
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+	column Device
+		dataType: string
+		lineageTag: e683c65f-800e-4d3e-ba6d-ece1ac17f7c2
+		summarizeBy: none
+		sourceColumn: Device
+
+	column ProductViewed
+		dataType: int64
+		lineageTag: 7f8d6006-894b-4c82-8bfb-61d695056c90
+		summarizeBy: none
+		sourceColumn: ProductViewed
+
+	column AddedToCart
+		dataType: int64
+		lineageTag: 82136041-da78-4e03-9832-c924f90816e3
+		summarizeBy: none
+		sourceColumn: AddedToCart
+
+	column CheckoutStarted
+		dataType: int64
+		lineageTag: 2b9ca90c-a5a7-4ed7-93b6-018116c25b63
+		summarizeBy: none
+		sourceColumn: CheckoutStarted
+
+	column PaymentStarted
+		dataType: int64
+		lineageTag: b027eded-0232-471d-8ede-9995777a065f
+		summarizeBy: none
+		sourceColumn: PaymentStarted
+
+	column Purchased
+		dataType: int64
+		lineageTag: b5f5f2e6-17b9-498d-b870-143a0bd15395
+		summarizeBy: none
+		sourceColumn: Purchased
+
+	column OrderID
+		dataType: string
+		lineageTag: 4c5514f1-dc07-4388-b318-5968586160d7
+		summarizeBy: none
+		sourceColumn: OrderID
+
+	partition FactWebsiteSessions = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactWebsiteSessions.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"SessionID", Int64.Type}, {"Date", type date}, {"CustomerKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"ChannelKey", Int64.Type}, {"CampaignKey", Int64.Type}, {"Device", type text}, {"ProductViewed", Int64.Type}, {"AddedToCart", Int64.Type}, {"CheckoutStarted", Int64.Type}, {"PaymentStarted", Int64.Type}, {"Purchased", Int64.Type}, {"OrderID", type text}}, "en-US")
+				in
+				    Typed
+

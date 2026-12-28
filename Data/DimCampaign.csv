@@ -1,0 +1,38 @@
+CampaignKey,Campaign,ChannelKey,StartDate,EndDate,Spend
+0,No Campaign,0,2024-01-01,2027-12-31,0
+1,Republic Sale 2024 - Paid Search,2,2024-01-05,2024-01-28,114000
+2,Republic Sale 2024 - Social Media,3,2024-01-05,2024-01-28,99000
+3,Republic Sale 2024 - Affiliate,7,2024-01-05,2024-01-28,111000
+4,Summer Sale 2024 - Paid Search,2,2024-05-05,2024-05-28,113000
+5,Summer Sale 2024 - Social Media,3,2024-05-05,2024-05-28,74000
+6,Summer Sale 2024 - Affiliate,7,2024-05-05,2024-05-28,34000
+7,Monsoon Deals 2024 - Paid Search,2,2024-07-05,2024-07-28,75000
+8,Monsoon Deals 2024 - Social Media,3,2024-07-05,2024-07-28,50000
+9,Monsoon Deals 2024 - Affiliate,7,2024-07-05,2024-07-28,41000
+10,Festive Sale 2024 - Paid Search,2,2024-10-05,2024-10-28,42000
+11,Festive Sale 2024 - Social Media,3,2024-10-05,2024-10-28,99000
+12,Festive Sale 2024 - Affiliate,7,2024-10-05,2024-10-28,80000
+13,Republic Sale 2025 - Paid Search,2,2025-01-05,2025-01-28,83000
+14,Republic Sale 2025 - Social Media,3,2025-01-05,2025-01-28,104000
+15,Republic Sale 2025 - Affiliate,7,2025-01-05,2025-01-28,84000
+16,Summer Sale 2025 - Paid Search,2,2025-05-05,2025-05-28,93000
+17,Summer Sale 2025 - Social Media,3,2025-05-05,2025-05-28,38000
+18,Summer Sale 2025 - Affiliate,7,2025-05-05,2025-05-28,115000
+19,Monsoon Deals 2025 - Paid Search,2,2025-07-05,2025-07-28,74000
+20,Monsoon Deals 2025 - Social Media,3,2025-07-05,2025-07-28,45000
+21,Monsoon Deals 2025 - Affiliate,7,2025-07-05,2025-07-28,111000
+22,Festive Sale 2025 - Paid Search,2,2025-10-05,2025-10-28,103000
+23,Festive Sale 2025 - Social Media,3,2025-10-05,2025-10-28,35000
+24,Festive Sale 2025 - Affiliate,7,2025-10-05,2025-10-28,49000
+25,Republic Sale 2026 - Paid Search,2,2026-01-05,2026-01-28,31000
+26,Republic Sale 2026 - Social Media,3,2026-01-05,2026-01-28,57000
+27,Republic Sale 2026 - Affiliate,7,2026-01-05,2026-01-28,39000
+28,Summer Sale 2026 - Paid Search,2,2026-05-05,2026-05-28,100000
+29,Summer Sale 2026 - Social Media,3,2026-05-05,2026-05-28,82000
+30,Summer Sale 2026 - Affiliate,7,2026-05-05,2026-05-28,128000
+31,Monsoon Deals 2026 - Paid Search,2,2026-07-05,2026-07-28,104000
+32,Monsoon Deals 2026 - Social Media,3,2026-07-05,2026-07-28,91000
+33,Monsoon Deals 2026 - Affiliate,7,2026-07-05,2026-07-28,80000
+34,Festive Sale 2026 - Paid Search,2,2026-10-05,2026-10-28,35000
+35,Festive Sale 2026 - Social Media,3,2026-10-05,2026-10-28,37000
+36,Festive Sale 2026 - Affiliate,7,2026-10-05,2026-10-28,91000

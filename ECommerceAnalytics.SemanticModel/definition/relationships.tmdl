@@ -1,0 +1,142 @@
+relationship FactSales_Date_DimDate
+	fromColumn: FactSales.Date
+	toColumn: DimDate.Date
+
+relationship FactSales_CustomerKey_DimCustomer
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship FactSales_ProductKey_DimProduct
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship FactSales_GeographyKey_DimGeography
+	fromColumn: FactSales.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship FactSales_PaymentKey_DimPayment
+	fromColumn: FactSales.PaymentKey
+	toColumn: DimPayment.PaymentKey
+
+relationship FactSales_ShippingKey_DimShipping
+	fromColumn: FactSales.ShippingKey
+	toColumn: DimShipping.ShippingKey
+
+relationship FactSales_ChannelKey_DimMarketingChannel
+	fromColumn: FactSales.ChannelKey
+	toColumn: DimMarketingChannel.ChannelKey
+
+relationship FactSales_CampaignKey_DimCampaign
+	fromColumn: FactSales.CampaignKey
+	toColumn: DimCampaign.CampaignKey
+
+relationship FactOrders_Date_DimDate
+	fromColumn: FactOrders.Date
+	toColumn: DimDate.Date
+
+relationship FactOrders_CustomerKey_DimCustomer
+	fromColumn: FactOrders.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship FactOrders_GeographyKey_DimGeography
+	fromColumn: FactOrders.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship FactOrders_PaymentKey_DimPayment
+	fromColumn: FactOrders.PaymentKey
+	toColumn: DimPayment.PaymentKey
+
+relationship FactOrders_ShippingKey_DimShipping
+	fromColumn: FactOrders.ShippingKey
+	toColumn: DimShipping.ShippingKey
+
+relationship FactOrders_ChannelKey_DimMarketingChannel
+	fromColumn: FactOrders.ChannelKey
+	toColumn: DimMarketingChannel.ChannelKey
+
+relationship FactOrders_CampaignKey_DimCampaign
+	fromColumn: FactOrders.CampaignKey
+	toColumn: DimCampaign.CampaignKey
+
+relationship FactOrderItems_Date_DimDate
+	fromColumn: FactOrderItems.Date
+	toColumn: DimDate.Date
+
+relationship FactOrderItems_CustomerKey_DimCustomer
+	fromColumn: FactOrderItems.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship FactOrderItems_ProductKey_DimProduct
+	fromColumn: FactOrderItems.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship FactOrderItems_GeographyKey_DimGeography
+	fromColumn: FactOrderItems.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship FactOrderItems_PaymentKey_DimPayment
+	fromColumn: FactOrderItems.PaymentKey
+	toColumn: DimPayment.PaymentKey
+
+relationship FactOrderItems_ShippingKey_DimShipping
+	fromColumn: FactOrderItems.ShippingKey
+	toColumn: DimShipping.ShippingKey
+
+relationship FactOrderItems_ChannelKey_DimMarketingChannel
+	fromColumn: FactOrderItems.ChannelKey
+	toColumn: DimMarketingChannel.ChannelKey
+
+relationship FactOrderItems_CampaignKey_DimCampaign
+	fromColumn: FactOrderItems.CampaignKey
+	toColumn: DimCampaign.CampaignKey
+
+relationship FactWebsiteSessions_Date_DimDate
+	fromColumn: FactWebsiteSessions.Date
+	toColumn: DimDate.Date
+
+relationship FactWebsiteSessions_CustomerKey_DimCustomer
+	fromColumn: FactWebsiteSessions.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship FactWebsiteSessions_GeographyKey_DimGeography
+	fromColumn: FactWebsiteSessions.GeographyKey
+	toColumn: DimGeography.GeographyKey
+
+relationship FactWebsiteSessions_ChannelKey_DimMarketingChannel
+	fromColumn: FactWebsiteSessions.ChannelKey
+	toColumn: DimMarketingChannel.ChannelKey
+
+relationship FactWebsiteSessions_CampaignKey_DimCampaign
+	fromColumn: FactWebsiteSessions.CampaignKey
+	toColumn: DimCampaign.CampaignKey
+
+relationship FactCustomerActivity_Date_DimDate
+	fromColumn: FactCustomerActivity.Date
+	toColumn: DimDate.Date
+
+relationship FactCustomerActivity_CustomerKey_DimCustomer
+	fromColumn: FactCustomerActivity.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship DimProduct_SubCategoryKey_DimSubCategory
+	fromColumn: DimProduct.SubCategoryKey
+	toColumn: DimSubCategory.SubCategoryKey
+
+relationship DimSubCategory_CategoryKey_DimCategory
+	fromColumn: DimSubCategory.CategoryKey
+	toColumn: DimCategory.CategoryKey
+
+relationship DimGeography_RegionKey_DimRegion
+	fromColumn: DimGeography.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship FactOrders_ShipDate_DimDate
+	isActive: false
+	fromColumn: FactOrders.ShipDate
+	toColumn: DimDate.Date
+
+relationship DimCustomer_SignupDate_DimDate
+	isActive: false
+	fromColumn: DimCustomer.SignupDate
+	toColumn: DimDate.Date
+

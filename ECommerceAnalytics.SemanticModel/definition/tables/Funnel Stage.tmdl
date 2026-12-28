@@ -1,0 +1,25 @@
+table 'Funnel Stage'
+	lineageTag: 79548b6f-b989-4956-b95d-faf6924496e5
+
+	column StageNo
+		dataType: int64
+		isHidden
+		lineageTag: 502464f6-190c-42a7-a496-75bf1690dd2e
+		summarizeBy: none
+		sourceColumn: StageNo
+
+	column Stage
+		dataType: string
+		lineageTag: a4618459-c560-4a8d-9886-0c4e96ecf02b
+		summarizeBy: none
+		sourceColumn: Stage
+		sortByColumn: StageNo
+
+	partition 'Funnel Stage' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [StageNo = Int64.Type, Stage = text], {{1, "Website Visitors"}, {2, "Product Views"}, {3, "Add to Cart"}, {4, "Checkout Initiated"}, {5, "Payment Initiated"}, {6, "Completed Purchases"}})
+				in
+				    Source
+

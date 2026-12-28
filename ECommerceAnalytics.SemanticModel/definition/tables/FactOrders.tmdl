@@ -1,0 +1,91 @@
+table FactOrders
+	lineageTag: d2d51b24-4115-4613-8acb-aa046ac98575
+
+	column OrderID
+		dataType: string
+		lineageTag: 9cff75df-0701-4edf-83a0-27899902bfd4
+		summarizeBy: none
+		sourceColumn: OrderID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 9e5d71b1-4ec3-44b0-874f-ced5b97efbf8
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 21c66da2-cddb-4e45-b68e-8b76df773715
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 60d48968-b931-46ca-9edf-a208cf820ae4
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: 38357ab9-2e73-48a2-9594-c42bbcf66931
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column PaymentKey
+		dataType: int64
+		isHidden
+		lineageTag: 036fa2b9-be49-43f5-8e27-eb8836088b69
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+	column ShippingKey
+		dataType: int64
+		isHidden
+		lineageTag: 5cb9d3ef-7054-419e-9117-5aa7614e24e4
+		summarizeBy: none
+		sourceColumn: ShippingKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: f40cf926-a178-4995-8bca-839a0304dc3a
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column CampaignKey
+		dataType: int64
+		isHidden
+		lineageTag: 322d799f-79c1-4c96-ba76-25fe58a09f25
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+	column OrderStatus
+		dataType: string
+		lineageTag: bfa2cbb9-ee44-4179-a0be-c4e6834f5ddd
+		summarizeBy: none
+		sourceColumn: OrderStatus
+
+	column ShippingCost
+		dataType: double
+		lineageTag: c803dfc9-71a4-40ed-bb15-a27ee899c260
+		summarizeBy: none
+		sourceColumn: ShippingCost
+
+	partition FactOrders = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactOrders.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"OrderID", type text}, {"Date", type date}, {"ShipDate", type date}, {"CustomerKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"PaymentKey", Int64.Type}, {"ShippingKey", Int64.Type}, {"ChannelKey", Int64.Type}, {"CampaignKey", Int64.Type}, {"OrderStatus", type text}, {"ShippingCost", type number}}, "en-US")
+				in
+				    Typed
+

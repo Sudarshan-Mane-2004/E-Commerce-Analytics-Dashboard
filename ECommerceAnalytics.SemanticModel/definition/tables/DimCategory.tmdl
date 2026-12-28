@@ -1,0 +1,27 @@
+table DimCategory
+	lineageTag: 747963d3-81a5-4638-9634-60ec01dbafbe
+
+	column CategoryKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: c6dfcf06-3148-460a-afaf-dd65afd67856
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column Category
+		dataType: string
+		lineageTag: f1681088-cd49-4477-9422-1039cc114869
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition DimCategory = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimCategory.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CategoryKey", Int64.Type}, {"Category", type text}}, "en-US")
+				in
+				    Typed
+

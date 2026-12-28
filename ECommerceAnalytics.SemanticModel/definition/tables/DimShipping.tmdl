@@ -1,0 +1,39 @@
+table DimShipping
+	lineageTag: 80dafd4c-6600-406c-8793-ee9589483e2b
+
+	column ShippingKey
+		dataType: int64
+		isHidden
+		isKey
+		lineageTag: 835441c3-b418-44af-9890-3f797c03b73e
+		summarizeBy: none
+		sourceColumn: ShippingKey
+
+	column ShippingMode
+		dataType: string
+		lineageTag: f3e8ae22-7220-4902-a3c7-69de722733f2
+		summarizeBy: none
+		sourceColumn: ShippingMode
+
+	column ShippingCost
+		dataType: double
+		lineageTag: 5e379a62-2e1c-4f73-96ba-20ee1c451e1c
+		summarizeBy: none
+		sourceColumn: ShippingCost
+
+	column ShipDays
+		dataType: int64
+		lineageTag: 36e59d9e-38fc-4e5d-8386-eae3a2f4a99f
+		summarizeBy: none
+		sourceColumn: ShipDays
+
+	partition DimShipping = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\DimShipping.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ShippingKey", Int64.Type}, {"ShippingMode", type text}, {"ShippingCost", type number}, {"ShipDays", Int64.Type}}, "en-US")
+				in
+				    Typed
+

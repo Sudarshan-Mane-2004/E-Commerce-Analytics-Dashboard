@@ -1,0 +1,21 @@
+GeographyKey,City,State,RegionKey
+1,Delhi,Delhi,1
+2,Chandigarh,Chandigarh,1
+3,Jaipur,Rajasthan,1
+4,Lucknow,Uttar Pradesh,1
+5,Bengaluru,Karnataka,2
+6,Chennai,Tamil Nadu,2
+7,Hyderabad,Telangana,2
+8,Kochi,Kerala,2
+9,Kolkata,West Bengal,3
+10,Patna,Bihar,3
+11,Bhubaneswar,Odisha,3
+12,Guwahati,Assam,3
+13,Mumbai,Maharashtra,4
+14,Pune,Maharashtra,4
+15,Ahmedabad,Gujarat,4
+16,Surat,Gujarat,4
+17,Bhopal,Madhya Pradesh,5
+18,Indore,Madhya Pradesh,5
+19,Nagpur,Maharashtra,5
+20,Raipur,Chhattisgarh,5

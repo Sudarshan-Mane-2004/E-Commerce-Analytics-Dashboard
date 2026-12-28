@@ -1,0 +1,131 @@
+table FactSales
+	lineageTag: 44c8a7f3-7ce4-44eb-bffc-67990ab1a3ce
+
+	column OrderItemID
+		dataType: int64
+		lineageTag: 99e5d90b-97a2-49dc-b8c1-c83f923d0388
+		summarizeBy: none
+		sourceColumn: OrderItemID
+
+	column OrderID
+		dataType: string
+		lineageTag: e7d05f12-ef3a-41a9-af73-9959b1942ef9
+		summarizeBy: none
+		sourceColumn: OrderID
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 935b01d0-0357-49c4-b799-ac3b659b703a
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerKey
+		dataType: int64
+		isHidden
+		lineageTag: 155a7698-2c32-42f5-9218-611dca9ee7e7
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		lineageTag: 90924e74-9b6d-456b-a977-235e24da22df
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+	column GeographyKey
+		dataType: int64
+		isHidden
+		lineageTag: bd6f3746-dd9b-4581-bf65-f395faef8b89
+		summarizeBy: none
+		sourceColumn: GeographyKey
+
+	column PaymentKey
+		dataType: int64
+		isHidden
+		lineageTag: 8a4b241c-c1f4-4c41-96c2-0f6ad9ba8862
+		summarizeBy: none
+		sourceColumn: PaymentKey
+
+	column ShippingKey
+		dataType: int64
+		isHidden
+		lineageTag: 598df946-7f74-457f-94b8-f8ca5ba7ce97
+		summarizeBy: none
+		sourceColumn: ShippingKey
+
+	column ChannelKey
+		dataType: int64
+		isHidden
+		lineageTag: 05138c04-5734-4b6c-b8d8-0512e1b6217d
+		summarizeBy: none
+		sourceColumn: ChannelKey
+
+	column CampaignKey
+		dataType: int64
+		isHidden
+		lineageTag: 23a25b3c-101b-4f57-ab7a-e16de2a71003
+		summarizeBy: none
+		sourceColumn: CampaignKey
+
+	column Quantity
+		dataType: int64
+		lineageTag: 9fbcab3c-697e-4d92-bcc5-ed18aef09d55
+		summarizeBy: none
+		sourceColumn: Quantity
+
+	column GrossAmount
+		dataType: double
+		lineageTag: 3fdbf824-0ebc-4e60-aeae-6c3c332348e7
+		summarizeBy: none
+		sourceColumn: GrossAmount
+
+	column DiscountPct
+		dataType: double
+		lineageTag: b5014bb2-9768-4dd5-a54e-7584627b500d
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: 838e11ad-5fd0-4e40-aa9f-11bb9292e1eb
+		summarizeBy: none
+		sourceColumn: DiscountAmount
+
+	column Revenue
+		dataType: double
+		lineageTag: 4de2b5ef-9b95-4be2-ad73-a3e96ffefa98
+		summarizeBy: none
+		sourceColumn: Revenue
+
+	column Cost
+		dataType: double
+		lineageTag: 0f02f228-2426-4bdf-9e80-41a03883dae5
+		summarizeBy: none
+		sourceColumn: Cost
+
+	column Profit
+		dataType: double
+		lineageTag: da80bf82-be37-49bf-b189-811a695da844
+		summarizeBy: none
+		sourceColumn: Profit
+
+	column IsReturned
+		dataType: int64
+		lineageTag: 124752aa-a41e-4fef-9c6f-2a11b4d8c574
+		summarizeBy: none
+		sourceColumn: IsReturned
+
+	partition FactSales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\FactSales.csv"), [Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"OrderItemID", Int64.Type}, {"OrderID", type text}, {"Date", type date}, {"CustomerKey", Int64.Type}, {"ProductKey", Int64.Type}, {"GeographyKey", Int64.Type}, {"PaymentKey", Int64.Type}, {"ShippingKey", Int64.Type}, {"ChannelKey", Int64.Type}, {"CampaignKey", Int64.Type}, {"Quantity", Int64.Type}, {"GrossAmount", type number}, {"DiscountPct", type number}, {"DiscountAmount", type number}, {"Revenue", type number}, {"Cost", type number}, {"Profit", type number}, {"IsReturned", Int64.Type}}, "en-US")
+				in
+				    Typed
+

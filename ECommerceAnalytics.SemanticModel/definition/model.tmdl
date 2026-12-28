@@ -1,0 +1,37 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DimCampaign","DimCategory","DimCustomer","DimDate","DimGeography","DimMarketingChannel","DimPayment","DimProduct","DimRegion","DimShipping","DimSubCategory","FactCustomerActivity","FactOrderItems","FactOrders","FactSales","FactWebsiteSessions","Funnel Stage","Top N","KPI Selector","Discount Scenario","Cohort Offset","_Measures","DataFolder"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DimCampaign
+ref table DimCategory
+ref table DimCustomer
+ref table DimDate
+ref table DimGeography
+ref table DimMarketingChannel
+ref table DimPayment
+ref table DimProduct
+ref table DimRegion
+ref table DimShipping
+ref table DimSubCategory
+ref table FactCustomerActivity
+ref table FactOrderItems
+ref table FactOrders
+ref table FactSales
+ref table FactWebsiteSessions
+ref table 'Funnel Stage'
+ref table 'Top N'
+ref table 'KPI Selector'
+ref table 'Discount Scenario'
+ref table 'Cohort Offset'
+ref table _Measures
+

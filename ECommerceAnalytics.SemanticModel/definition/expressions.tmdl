@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\manes\OneDrive\Desktop\Bi Projects\ECommerce_PowerBI\Data" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: efa516e2-60d6-4244-9cbd-14205f7d301f
+
+	annotation PBI_ResultType = Text
+

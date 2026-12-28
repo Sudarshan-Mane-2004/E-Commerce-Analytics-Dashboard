@@ -1,0 +1,4 @@
+ShippingKey,ShippingMode,ShippingCost,ShipDays
+1,Standard,60,4
+2,Express,120,2
+3,Same Day,220,0
